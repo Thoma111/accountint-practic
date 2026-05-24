@@ -1,67 +1,149 @@
-.app-container {
-  max-width: 500px;
-  margin: 50px auto;
-  padding: 20px;
-  font-family: sans-serif;
-  background: #f9f9f9;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+/* Глобальные настройки */
+body {
+  background: #ffffff;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  color: #1f2937;
 }
 
-h1 { text-align: center; color: #333; }
+.app-container {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
 
+h1 {
+  text-align: center;
+  color: #2563eb; /* Синий из макета */
+  font-weight: 500;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+/* Форма добавления */
 .add-form {
   display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 40px;
 }
 
 .task-input {
-  flex: 1;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
+  padding: 12px 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px; /* Овальное поле */
+  font-size: 16px;
+  width: 320px;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.3s;
+}
+.task-input:focus {
+  border-color: #2563eb;
 }
 
 .add-btn {
-  padding: 10px 20px;
-  background: #4CAF50;
+  padding: 12px 28px;
+  background: #1e3a8a; /* Тёмно-синий */
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
+  font-size: 16px;
   cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.add-btn:hover {
+  background: #1e40af;
 }
 
-.task-list { list-style: none; padding: 0; }
-
-.task-item {
+/* Список задач (сетка) */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: center; /* Центрирует элементы, переносит на след. строку */
+  gap: 30px;
+}
+
+/* Карточка задачи */
+.task-item {
+  background: #f3e8f0; /* Нежно-розовый */
+  border-radius: 12px;
+  padding: 16px 40px 16px 16px; /* Справа отступ для кнопки удаления */
+  min-width: 350px;
+  max-width: 400px;
+  display: flex;
   align-items: center;
-  background: white;
-  padding: 10px;
-  margin-bottom: 8px;
-  border-radius: 5px;
-  border: 1px solid #eee;
+  position: relative;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.task-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
+/* Круглый чекбокс */
+.task-checkbox {
+  width: 26px;
+  height: 26px;
+  border: 2px solid #2563eb;
+  border-radius: 50%;
+  margin-right: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+.task-checkbox.filled {
+  background: #2563eb;
+}
+.task-checkbox.filled::after {
+  content: '✓';
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Текст задачи */
 .task-text {
-  cursor: pointer;
   flex: 1;
+  font-size: 16px;
+  color: #333;
+  cursor: default;
 }
 
-/* Стиль для выполненной задачи */
-.completed .task-text {
+.task-item.completed .task-text {
   text-decoration: line-through;
-  color: #888;
+  color: #9ca3af;
 }
 
+/* Кнопка удаления (синяя с крестиком) */
 .delete-btn {
-  background: none;
+  position: absolute;
+  top: 35px;
+  right: -10px;
+  transform: translateY(-140%); 
+  background: #60a5fa; /* Голубой */
+  color: white;
   border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 1.2rem;
-  margin-left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  transition: background 0.2s;
 }
-
-.delete-btn:hover { opacity: 0.7; }
+.delete-btn:hover {
+  background: #3b82f6;
+}
