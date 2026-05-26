@@ -93,7 +93,7 @@ function App() {
               
               <span className="task-text">{task.title}</span>
               
-              {/* Кнопка удаления в углу */}
+              {/* Кнопка удаления */}
               <button
                 className="delete-btn"
                 onClick={() => handleDelete(task.id)}

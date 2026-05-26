@@ -14,7 +14,7 @@ body {
 
 h1 {
   text-align: center;
-  color: #2563eb; /* Синий из макета */
+  color: #2563eb;
   font-weight: 500;
   font-size: 2rem;
   margin-bottom: 30px;
@@ -32,7 +32,7 @@ h1 {
 .task-input {
   padding: 12px 20px;
   border: 1px solid #cbd5e1;
-  border-radius: 8px; /* Овальное поле */
+  border-radius: 8px;
   font-size: 16px;
   width: 320px;
   outline: none;
@@ -45,7 +45,7 @@ h1 {
 
 .add-btn {
   padding: 12px 28px;
-  background: #1e3a8a; /* Тёмно-синий */
+  background: #1e3a8a; 
   color: white;
   border: none;
   border-radius: 8px;
@@ -58,22 +58,22 @@ h1 {
   background: #1e40af;
 }
 
-/* Список задач (сетка) */
+/* Список задач */
 .task-list {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center; /* Центрирует элементы, переносит на след. строку */
+  justify-content: center; /* Перенос на след строку */
   gap: 30px;
 }
 
 /* Карточка задачи */
 .task-item {
-  background: #f3e8f0; /* Нежно-розовый */
+  background: #f3e8f0;
   border-radius: 12px;
-  padding: 16px 40px 16px 16px; /* Справа отступ для кнопки удаления */
+  padding: 16px 40px 16px 16px; /* Отступ для кнопки удаления */
   min-width: 350px;
   max-width: 400px;
   display: flex;
@@ -111,7 +111,6 @@ h1 {
   font-weight: bold;
 }
 
-/* Текст задачи */
 .task-text {
   flex: 1;
   font-size: 16px;
@@ -124,7 +123,7 @@ h1 {
   color: #9ca3af;
 }
 
-/* Кнопка удаления (синяя с крестиком) */
+/* Кнопка удаления */
 .delete-btn {
   position: absolute;
   top: 35px;
